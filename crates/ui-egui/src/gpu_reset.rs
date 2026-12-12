@@ -1,9 +1,9 @@
 //! After a driver reset the viewport's GPU device is gone and the window cannot draw again. The
 //! next frame saves the open project without the GPU (the engine works on the CPU) to its autosave
 //! copy, never over the user's own file, and leaves a [`GpuReset`] for the host: it tells the user
-//! in a native message box and starts TextureCraft again with the project.
+//! in a native message box and starts ZankaTexture again with the project.
 //!
-//! A window holds one project; another TextureCraft window is a process of its own with its own
+//! A window holds one project; another ZankaTexture window is a process of its own with its own
 //! device, and recovers by itself.
 
 use std::path::{Path, PathBuf};
@@ -46,7 +46,7 @@ const RELAUNCHED_ENV: &str = "TEXTURECRAFT_RESTARTED_AFTER_GPU_RESET";
 /// memory opening the same project), and restarts must not repeat without end
 pub fn relaunch(arguments: &[std::ffi::OsString]) -> Result<(), String> {
     if std::env::var_os(RELAUNCHED_ENV).is_some() {
-        return Err(tr("TextureCraft already restarted once after the graphics driver reset the GPU").to_owned());
+        return Err(tr("ZankaTexture already restarted once after the graphics driver reset the GPU").to_owned());
     }
 
     let program = match std::env::var_os("APPIMAGE").filter(|image| !image.is_empty()) {
@@ -92,14 +92,14 @@ fn recover(app: &mut TextureCraftApp, folder: &Path) -> GpuReset {
 
 fn recover_project(app: &mut TextureCraftApp, folder: &Path) -> GpuReset {
     if !app.session.project_open {
-        return GpuReset { message: tr("The graphics driver reset the GPU. TextureCraft will restart.").to_owned(), reopen: None };
+        return GpuReset { message: tr("The graphics driver reset the GPU. ZankaTexture will restart.").to_owned(), reopen: None };
     }
 
     // Even a clean session cannot establish what its old path will open after relaunch
     match save_copy(app, folder) {
         Ok(copy) => GpuReset {
             message: trf(
-                "The graphics driver reset the GPU. The project was saved to {file}. TextureCraft will restart and open it.",
+                "The graphics driver reset the GPU. The project was saved to {file}. ZankaTexture will restart and open it.",
                 &[("file", &copy.display())],
             ),
             reopen: Some(copy),
@@ -107,11 +107,11 @@ fn recover_project(app: &mut TextureCraftApp, folder: &Path) -> GpuReset {
         Err(error) => {
             let message = match app.session.path.as_deref() {
                 Some(file) => trf(
-                    "The graphics driver reset the GPU, and the recovery copy could not be saved: {error}. TextureCraft will restart without the project. Check the previous project path at {file}.",
+                    "The graphics driver reset the GPU, and the recovery copy could not be saved: {error}. ZankaTexture will restart without the project. Check the previous project path at {file}.",
                     &[("error", &error), ("file", &file)],
                 ),
                 None => trf(
-                    "The graphics driver reset the GPU, and the project could not be saved: {error}. TextureCraft will restart without it.",
+                    "The graphics driver reset the GPU, and the project could not be saved: {error}. ZankaTexture will restart without it.",
                     &[("error", &error)],
                 ),
             };

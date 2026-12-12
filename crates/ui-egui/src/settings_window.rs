@@ -197,7 +197,7 @@ fn agents_page_shown(app: &TextureCraftApp) -> bool {
     app.agents.is_some()
 }
 
-/// Under the AI Agents page without the suite's `AI-MCP` flag: TextureCraft's own consent (`connectAgents`, off by
+/// Under the AI Agents page without the suite's `AI-MCP` flag: ZankaTexture's own consent (`connectAgents`, off by
 /// default), what it does, and where the link stands (the shared page shows its status only with the flag).
 #[cfg(not(target_arch = "wasm32"))]
 fn own_consent(ui: &mut Ui, draft: &mut craft_ui::patterns::preferences::SettingsDraft, status: &craft_automation::agents::AgentLinkStatus) {
@@ -503,7 +503,7 @@ fn general(
         let toggle = ui.checkbox(&mut automatic, tr("Auto"));
         toggle.widget_info(|| egui::WidgetInfo::selected(egui::Role::CheckBox, toggle.enabled(), automatic, tr("Auto GPU memory budget")));
         toggle.on_hover_text(tr(
-            "This session uses the graphics driver's allocation limits. Auto frees cached layer inputs and retries when a GPU allocation fails. The budget in megabytes applies only to cached layer inputs. When the cache exceeds the budget, TextureCraft frees inputs from other texture sets, least recently used first. The active texture set keeps its inputs even if they exceed the budget.",
+            "This session uses the graphics driver's allocation limits. Auto frees cached layer inputs and retries when a GPU allocation fails. The budget in megabytes applies only to cached layer inputs. When the cache exceeds the budget, ZankaTexture frees inputs from other texture sets, least recently used first. The active texture set keeps its inputs even if they exceed the budget.",
         ));
         prefs.gpu_memory_budget_mb = match (automatic, prefs.gpu_memory_budget_mb) {
             (true, _) => 0,
@@ -637,7 +637,7 @@ fn general(
                     .custom_parser(move |text| if text.trim().eq_ignore_ascii_case(auto) { Some(0.0) } else { text.trim().parse().ok() }),
             )
             .labelled_by(label)
-            .on_hover_text(tr("Memory for maps TextureCraft can rebuild: generator fields, curvature and micro details, layers below the painted one, path tiles and thumbnails. On Auto they are kept while the system has memory to spare and the least recently used go first when it gets tight or they pass Max RAM for file work. A number caps them in MB as well."))
+            .on_hover_text(tr("Memory for maps ZankaTexture can rebuild: generator fields, curvature and micro details, layers below the painted one, path tiles and thumbnails. On Auto they are kept while the system has memory to spare and the least recently used go first when it gets tight or they pass Max RAM for file work. A number caps them in MB as well."))
             .changed();
         if changed {
             prefs.cache_budget_mib = (mib > 0).then_some(mib);
@@ -665,7 +665,7 @@ fn general(
         if crate::has_data_root() {
             ui.label(RichText::new(crate::data_dir().display().to_string()).small().color(tokens.text_dim))
                 .labelled_by(label)
-                .on_hover_text(tr("TextureCraft Nightly keeps its data in its own profile."));
+                .on_hover_text(tr("ZankaTexture Nightly keeps its data in its own profile."));
             return;
         }
 
@@ -735,7 +735,7 @@ fn general(
 }
 
 /// The built-in library locations as (name, path): the user's assets in the data folder, the
-/// assets built into TextureCraft, and the font folders text alphas read.
+/// assets built into ZankaTexture, and the font folders text alphas read.
 pub fn built_in_locations() -> Vec<(String, String)> {
     let starter = ("starter_assets".to_owned(), tr("(built in)").to_owned());
     #[cfg(target_arch = "wasm32")]

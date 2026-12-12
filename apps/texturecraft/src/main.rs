@@ -1,4 +1,4 @@
-//! TextureCraft desktop app.
+//! ZankaTexture desktop app.
 //!
 //! Usage: `texturecraft [project.tcraft | mesh.glb] [--control <port> [--read-root <dir>] [--write-root <dir>]] [--empty] [--version]`
 #![cfg_attr(all(windows, not(test)), windows_subsystem = "windows")]
@@ -30,7 +30,7 @@ use texturecraft_ui_egui::ui_state_store;
 use texturecraft_ui_egui::{TextureCraftApp, UiState};
 
 /// The app name eframe keeps the settings under (`eframe::storage_dir`).
-const APP_NAME: &str = "TextureCraft";
+const APP_NAME: &str = "ZankaTexture";
 
 /// The data folder Dylan's #801 packaging lets a Stable wrapper set. A Nightly launch never reads
 /// it: its profile arrives as the Launcher's literal selector/root pair, and nothing else.
@@ -56,9 +56,9 @@ fn version() -> String {
     let short = sha.get(..7).unwrap_or(sha);
     let date = env!("TEXTURECRAFT_BUILD_DATE");
     match (short.is_empty(), date.is_empty()) {
-        (true, true) => format!("TextureCraft {}", texturecraft_engine::VERSION),
-        (true, false) => format!("TextureCraft {} ({date})", texturecraft_engine::VERSION),
-        _ => format!("TextureCraft {} ({short} {date})", texturecraft_engine::VERSION),
+        (true, true) => format!("ZankaTexture {}", texturecraft_engine::VERSION),
+        (true, false) => format!("ZankaTexture {} ({date})", texturecraft_engine::VERSION),
+        _ => format!("ZankaTexture {} ({short} {date})", texturecraft_engine::VERSION),
     }
 }
 
@@ -244,7 +244,7 @@ struct Shell {
 
 impl Shell {
     /// After a driver reset the app has saved the project and the window cannot draw: tell the
-    /// user, end this run as a close would and start TextureCraft again
+    /// user, end this run as a close would and start ZankaTexture again
     fn restart_after_gpu_reset(&mut self) {
         let Some(reset) = self.app.gpu_reset().cloned() else {
             return;
@@ -314,7 +314,7 @@ impl eframe::App for Shell {
     }
 }
 
-/// Agents in the open window: while agents may use TextureCraft (with the suite's `AI-MCP` flag the
+/// Agents in the open window: while agents may use ZankaTexture (with the suite's `AI-MCP` flag the
 /// ArtCraft Launcher's switch, Settings › AI agents; without it Edit › Settings › AI Agents › *Let AI
 /// agents use this window*), the agent link serves the control channel for `texturecraft-cli mcp` and publishes
 /// `agent-connection.json` in the settings folder `dir` (`texturecraft_ui_egui::agents`), with the
@@ -333,7 +333,7 @@ fn agents(ctx: &egui::Context, dir: Option<std::path::PathBuf>, control: Option<
     let save_dir = dir.clone();
     let save: texturecraft_ui_egui::agents::SaveFn = Box::new(move |settings, connect_agents| match &save_dir {
         Some(dir) => write_settings(dir, settings, connect_agents),
-        None => Err("TextureCraft has no settings folder, so the agent settings can't be saved".into()),
+        None => Err("ZankaTexture has no settings folder, so the agent settings can't be saved".into()),
     });
     let agents = texturecraft_ui_egui::agents::Agents::new(dir, version(), switch, settings, connect_agents, save);
     match control {
@@ -470,7 +470,7 @@ fn main() {
 
     // Keep the control token out of the shared temp folder for a private Nightly profile
     if nightly && args.control.is_some() {
-        eprintln!("texturecraft: TextureCraft Nightly cannot start a control server (--control); use the stable app or texturecraft-cli");
+        eprintln!("texturecraft: ZankaTexture Nightly cannot start a control server (--control); use the stable app or texturecraft-cli");
         std::process::exit(2);
     }
 
@@ -613,9 +613,9 @@ fn main() {
             if previous_nightly_unclean || session_health_warning {
                 use texturecraft_ui_egui::i18n::tr;
                 app.banner = Some(if previous_nightly_unclean {
-                    tr("The previous TextureCraft Nightly session did not finish normally. No diagnostics have been sent.")
+                    tr("The previous ZankaTexture Nightly session did not finish normally. No diagnostics have been sent.")
                 } else {
-                    tr("TextureCraft Nightly could not record session health in its profile; abnormal-exit detection is unavailable.")
+                    tr("ZankaTexture Nightly could not record session health in its profile; abnormal-exit detection is unavailable.")
                 });
                 notice_shown_in_window.store(previous_nightly_unclean, std::sync::atomic::Ordering::Relaxed);
             }
@@ -663,7 +663,7 @@ fn fatal(msg: &str, dialog: bool) {
         rfd::MessageDialog::new()
             .set_level(rfd::MessageLevel::Error)
             .set_title(os_window::name())
-            .set_description(format!("{}\n\n{msg}{saved}", tr("TextureCraft had to close:")))
+            .set_description(format!("{}\n\n{msg}{saved}", tr("ZankaTexture had to close:")))
             .set_buttons(rfd::MessageButtons::Ok)
             .show();
     }
@@ -713,7 +713,7 @@ mod tests {
 
     #[test]
     fn stable_settings_stay_in_the_folder_eframe_used_before_the_app_id() {
-        let legacy = std::path::PathBuf::from("/legacy/TextureCraft");
+        let legacy = std::path::PathBuf::from("/legacy/ZankaTexture");
         // Stable, no wrapper folder: the folder eframe picked for `APP_NAME` before `with_app_id`
         // existed, so `app.ron` (window state and the export presets stored in it) does not move.
         let folder = settings_folder(None, None, Some(legacy.clone())).expect("a legacy folder");

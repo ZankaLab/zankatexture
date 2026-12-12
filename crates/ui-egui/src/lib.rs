@@ -1,6 +1,6 @@
 //! # texturecraft-ui-egui
 //!
-//! The TextureCraft desktop and web shell: a dense dark professional layout (menu bar,
+//! The ZankaTexture desktop and web shell: a dense dark professional layout (menu bar,
 //! tool-settings bar, tool shelf, asset shelf, 3D + 2D viewports, texture set list, layer stack,
 //! properties, display/shader/history windows, bake mode). It is a thin layer: every action goes
 //! through `texturecraft-engine` commands, so the CLI, control channel and MCP can do the same.
@@ -259,7 +259,7 @@ pub use texturecraft_render::gpu_memory;
 pub const UPDATE_APP: craft_update::App = craft_update::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.texturecraft.png")),
     accent: Some([0xc2, 0x67, 0x2b]),
-    ..craft_update::App::new("texturecraft", "TextureCraft", "3D texture painting", "storytold/texturecraft")
+    ..craft_update::App::new("zankatexture", "ZankaTexture", "3D texture painting", "ZankaLab/zankatexture")
 };
 
 /// A texture set resize running on a worker thread (`Session::resize_task`).
@@ -303,7 +303,7 @@ pub const PAINTING_PAUSED: &str = i18n::n_("Painting is paused while a bake is s
 
 /// The browser build's notice when WebGPU is unavailable and wgpu fell back to WebGL2.
 pub const WEBGL_NOTICE: &str = i18n::n_(
-    "WebGPU isn't available in this browser, so TextureCraft runs on WebGL2: Rendering mode path traces on the CPU (slower) and large texture sets show at reduced resolution. A current Chrome, Edge or Safari has WebGPU.",
+    "WebGPU isn't available in this browser, so ZankaTexture runs on WebGL2: Rendering mode path traces on the CPU (slower) and large texture sets show at reduced resolution. A current Chrome, Edge or Safari has WebGPU.",
 );
 
 pub struct Toast {
@@ -422,13 +422,13 @@ pub struct TextureCraftApp {
     pub title_bar: titlebar::TitleBar,
     /// The dock area's workspace and panel specs between passes.
     pub(crate) docks: docking::LiveDock,
-    /// The framework dialogs (the update dialogs), run once per pass after TextureCraft's own UI.
+    /// The framework dialogs (the update dialogs), run once per pass after ZankaTexture's own UI.
     pub framework_dialogs: craft_ui::dialog::DialogHost,
     /// The native file panels behind the framework host's file service (Browse on the AI Agents page),
     /// shown once per pass.
     #[cfg(not(target_arch = "wasm32"))]
     framework_files: craft_dialogs::service::FilePanels,
-    /// Who TextureCraft is to the framework's dialogs.
+    /// Who ZankaTexture is to the framework's dialogs.
     pub(crate) framework_host: std::sync::Arc<craft_host::Host>,
     /// The Copy, Cut and Paste the runtime took from a floating panel's window (`framework::clipboard_events`), for the
     /// shortcuts of the next `logic`.
@@ -1744,7 +1744,7 @@ pub fn has_data_root() -> bool {
 }
 
 /// The data folder for a `Prefs::data_folder` value: that path when it is absolute, otherwise
-/// `Documents/TextureCraft` in the user's home folder.
+/// `Documents/ZankaTexture` in the user's home folder.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn data_folder(pref: &str) -> std::path::PathBuf {
     let chosen = std::path::Path::new(pref.trim());
@@ -1753,7 +1753,7 @@ pub fn data_folder(pref: &str) -> std::path::PathBuf {
     }
 
     let home = std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_else(|_| ".".into());
-    std::path::Path::new(&home).join("Documents").join("TextureCraft")
+    std::path::Path::new(&home).join("Documents").join("ZankaTexture")
 }
 
 /// An absolute preview cache override, or the app's default under the user's cache directory.

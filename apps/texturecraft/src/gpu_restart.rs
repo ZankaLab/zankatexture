@@ -1,6 +1,6 @@
 //! The window's side of a driver reset (`texturecraft_ui_egui::gpu_reset`): the app has saved the
 //! project; tell the user in a native message box (the window cannot draw without its GPU device),
-//! finish this run and start TextureCraft again with the project.
+//! finish this run and start ZankaTexture again with the project.
 //!
 //! A run driven through `--control` is not restarted: the port is still held by this process and
 //! the script would lose its connection anyway, so it gets the reason and a failing exit code.
@@ -21,7 +21,7 @@ mod recorded_restart;
 pub(crate) trait RestartHost {
     /// Show `message` to the user and wait until it is read
     fn tell(&mut self, message: &str);
-    /// Start TextureCraft with `arguments`
+    /// Start ZankaTexture with `arguments`
     fn restart(&mut self, arguments: &[OsString]) -> Result<(), String>;
 }
 
@@ -46,8 +46,8 @@ pub(crate) fn restart(reset: &GpuReset, options: &[OsString], host: &mut dyn Res
         Ok(()) => true,
         Err(error) => {
             let message = match &reset.reopen {
-                Some(file) => trf("TextureCraft could not restart: {error}. Start it again and open {file}.", &[("error", &error), ("file", &file.display())]),
-                None => trf("TextureCraft could not restart: {error}. Start it again.", &[("error", &error)]),
+                Some(file) => trf("ZankaTexture could not restart: {error}. Start it again and open {file}.", &[("error", &error), ("file", &file.display())]),
+                None => trf("ZankaTexture could not restart: {error}. Start it again.", &[("error", &error)]),
             };
             host.tell(&message);
             false

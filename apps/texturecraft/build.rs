@@ -109,18 +109,18 @@ fn today() -> Option<String> {
 fn windows_resources(nightly: bool, built_version: &str) {
     let name = std::env::var("CARGO_PKG_NAME").unwrap_or_else(|_| "texturecraft".into());
     let description = if name.ends_with("-cli") {
-        if nightly { "TextureCraft Nightly command-line tool" } else { "TextureCraft command-line tool" }
+        if nightly { "ZankaTexture Nightly command-line tool" } else { "ZankaTexture command-line tool" }
     } else if nightly {
-        "TextureCraft Nightly 3D texture painter"
+        "ZankaTexture Nightly 3D texture painter"
     } else {
-        "TextureCraft 3D texture painter"
+        "ZankaTexture 3D texture painter"
     };
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "TextureCraft Nightly" } else { "TextureCraft" })
+        .set("ProductName", if nightly { "ZankaTexture Nightly" } else { "ZankaTexture" })
         .set("FileDescription", description)
         .set("CompanyName", "Learning Machines LLC")
-        .set("LegalCopyright", "Copyright (c) the TextureCraft contributors. MIT OR Apache-2.0.")
+        .set("LegalCopyright", "Copyright (c) the ZankaTexture contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", &format!("{name}.exe"))
         .set("InternalName", &name);
     if nightly {

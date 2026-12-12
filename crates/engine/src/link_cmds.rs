@@ -797,7 +797,7 @@ mod tests {
     #[test]
     fn launcher_layout_finds_the_sibling_materialcraft_folder() {
         let root = tempfile::tempdir().unwrap();
-        let app = root.path().join("TextureCraft");
+        let app = root.path().join("ZankaTexture");
         std::fs::create_dir_all(&app).unwrap();
         let tool = touch(&root.path().join("MaterialCraft"), "materialcraft-cli");
         assert_eq!(super::find_installed_tool(&app, "materialcraft-cli"), Some(tool));
@@ -807,7 +807,7 @@ mod tests {
     #[test]
     fn a_tool_beside_the_program_wins_over_the_sibling_folder() {
         let root = tempfile::tempdir().unwrap();
-        let app = root.path().join("TextureCraft");
+        let app = root.path().join("ZankaTexture");
         let beside = touch(&app, "materialcraft-cli");
         touch(&root.path().join("MaterialCraft"), "materialcraft-cli");
         assert_eq!(super::find_installed_tool(&app, "materialcraft-cli"), Some(beside));
@@ -817,7 +817,7 @@ mod tests {
     #[test]
     fn a_missing_tool_is_none_so_the_caller_falls_back_to_path() {
         let root = tempfile::tempdir().unwrap();
-        let app = root.path().join("TextureCraft");
+        let app = root.path().join("ZankaTexture");
         std::fs::create_dir_all(root.path().join("MaterialCraft")).unwrap();
         assert_eq!(super::find_installed_tool(&app, "materialcraft-cli"), None);
     }
@@ -826,7 +826,7 @@ mod tests {
     #[test]
     fn a_folder_named_like_the_tool_is_not_the_tool() {
         let root = tempfile::tempdir().unwrap();
-        let app = root.path().join("TextureCraft");
+        let app = root.path().join("ZankaTexture");
         std::fs::create_dir_all(app.join("materialcraft-cli")).unwrap();
         std::fs::create_dir_all(root.path().join("MaterialCraft").join("materialcraft-cli")).unwrap();
         assert_eq!(super::find_installed_tool(&app, "materialcraft-cli"), None);
@@ -845,7 +845,7 @@ mod tests {
     #[test]
     fn a_missing_app_folder_is_none() {
         let root = tempfile::tempdir().unwrap();
-        let gone = root.path().join("nowhere").join("TextureCraft");
+        let gone = root.path().join("nowhere").join("ZankaTexture");
         assert_eq!(super::find_installed_tool(&gone, "materialcraft-cli"), None);
     }
 

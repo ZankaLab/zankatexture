@@ -23,7 +23,7 @@ use crate::i18n::{tr, trf};
 use crate::property_sheet::PropertySheet;
 use crate::theme::{AXIS_COLORS, OPPOSITE_COLORS, Tokens};
 
-/// Where TextureCraft's filters come from: the repository, without its scheme
+/// Where ZankaTexture's filters come from: the repository, without its scheme
 const AUTHOR_URL: &str = "github.com/storytold/texturecraft";
 
 /// What a filter's angle rows span, in degrees: one full turn of their dial
@@ -80,7 +80,7 @@ fn attributes(app: &TextureCraftApp, sheet: &mut PropertySheet<'_>, def: Option<
         sheet.attribute_text(tr("Description"), tr(about.description));
     }
     sheet.attribute(tr("Category"), tr("Filter"));
-    sheet.attribute(tr("Author"), "TextureCraft");
+    sheet.attribute(tr("Author"), "ZankaTexture");
     sheet.attribute(tr("Author URL"), AUTHOR_URL);
     if let Some(about) = about {
         sheet.attribute(tr("Tags"), &about.tags.iter().map(|tag| tr(tag)).collect::<Vec<_>>().join(", "));

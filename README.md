@@ -1,3 +1,13 @@
+# ZankaTexture
+
+**ZankaTexture** is part of **ZankaStudios** (Substance Painter-style). It is a fork of [TextureCraft](https://github.com/storytold/texturecraft) by the ArtCraft Team (MIT OR Apache-2.0) with its own name, icon and branding; ZankaStudios is not affiliated with ArtCraft. See [NOTICE](NOTICE).
+
+Build: `cargo build --release -p texturecraft` (the program is `zankatexture.exe`). Upstream updates: `git fetch upstream && git merge upstream/main`.
+
+The upstream README follows.
+
+---
+
 <p align="center">
   <a href="https://getartcraft.com/">
     <picture>

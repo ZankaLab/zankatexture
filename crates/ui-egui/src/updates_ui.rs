@@ -34,7 +34,7 @@ impl TextureCraftApp {
 /// build the Launcher owns updates, so it says so instead of checking.
 pub(crate) fn request_check(app: &mut TextureCraftApp, ctx: &egui::Context) {
     if !crate::os_window::stable_services_allowed() {
-        app.toast(crate::i18n::tr("TextureCraft Nightly is updated by ArtCraft Launcher."), false);
+        app.toast(crate::i18n::tr("ZankaTexture Nightly is updated by ArtCraft Launcher."), false);
         return;
     }
 
@@ -173,7 +173,7 @@ mod tests {
         let release = Release {
             tag: "v99.0.0".into(),
             version: craft_update::parse_version("99.0.0"),
-            name: "TextureCraft 99.0.0".into(),
+            name: "ZankaTexture 99.0.0".into(),
             html_url: "https://github.com/storytold/texturecraft/releases/tag/v99.0.0".into(),
             ..Default::default()
         };

@@ -58,7 +58,7 @@ pub fn settings_dir() -> Option<PathBuf> {
 }
 
 /// The folder eframe's `storage_dir("TextureCraft")` names, found without eframe: the roaming
-/// application data folder's `TextureCraft\data` on Windows, `Library/Application Support/TextureCraft`
+/// application data folder's `TextureCraft\data` on Windows, `Library/Application Support/ZankaTexture`
 /// on macOS and the XDG data folder's `texturecraft` elsewhere.
 pub fn stable_settings_dir() -> Option<PathBuf> {
     let data = dirs::data_dir()?;

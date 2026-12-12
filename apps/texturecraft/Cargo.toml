@@ -4,8 +4,13 @@ description = "TextureCraft: an open-source 3D texture painter (desktop app)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-default-run = "texturecraft"
+default-run = "zankatexture"
 build = "build.rs"
+
+# The crate keeps its upstream name for simple merges; the program is zankatexture.exe.
+[[bin]]
+name = "zankatexture"
+path = "src/main.rs"
 
 [lints]
 workspace = true
